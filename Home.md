@@ -11,10 +11,14 @@ Welcome to the population_structure wiki!
 `cd snpEff/`
 
 `java -jar snpEff.jar databases | less`
+
 -bash: java: command not found
+
 `conda install -c conda-forge openjdk`
+
 `java -version`
 openjdk version "22.0.1-internal" 2024-04-16
+
 `java -jar snpEff.jar databases | grep -i plasmodium >plasmodium.snpeff.list`
 
 `wget https://datasetsnpeff.blob.core.windows.net/dataset/protocols.zip?sv=2019-10-10`  #空文件
@@ -24,6 +28,7 @@ java.lang.RuntimeException: Property: 'test.1KG.vcf.genome' not found in config 
 
 
 `conda deactivate`
+
 `conda install bioconda::admixture`
 
 `conda install bioconda::plink2`
