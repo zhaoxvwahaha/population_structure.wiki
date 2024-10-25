@@ -26,6 +26,10 @@ openjdk version "22.0.1-internal" 2024-04-16
 `java -Xmx8g -jar snpEff.jar test.1KG.vcf >zhl.test.1KG.vcf`
 java.lang.RuntimeException: Property: 'test.1KG.vcf.genome' not found in config file '/home/zhaohailong/snpEff/snpEff.config'
 
+`java -jar snpEff.jar databases | grep -i aedes > aedes.ref.list`
+`less -S aedes.ref.list`
+`java -Xmx8g -jar /home/zhaohailong/snpEff/snpEff.jar -v -stats ex1.html Aedes_albopictus /home/zhaohailong/population_structure/filtered_random_20_samples.vcf.gz > ex1.ann.vcf
+`
 
 `conda deactivate`
 
