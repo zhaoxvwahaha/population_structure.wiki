@@ -64,8 +64,9 @@ We will learn how to calculate Fst between two populations using vcftools, how t
 The first thing we need to do is made a bed file and the associated plink format files using the following command in plink
 
 ```bash
-plink --vcf file.vcf --make-bed --chr-set no-xy
+plink2 --vcf random_50.vcf.gz --make-bed --chr-set 6 --allow-extra-chr --out A_alb
 ```
+这个运行要至少50个样本，或者xxx
 Instead of file.vcf, we will be using the vcf file we have prepared, which contains the SNP calls from multiple individuals. The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. This software was based originally on human data, and so it expects a X/Y chromosome and 23 chromosomes. However if we are using a non human chromosome set, like Leishmania in this case, which has 36 chromosomes, we need to specify this. We can also specify the number of sex chromosomes, which is none in leishmania, and we specify with no-xy
 
 You should now have files with a suffix bed,fam,ped and bim. If we used a file called file.vcf file would be the prefix
@@ -73,7 +74,7 @@ You should now have files with a suffix bed,fam,ped and bim. If we used a file c
 （2）Generating eigenvalues
 Using the files plink generated, we can now generate the eigenvalues
 ```bash
-plink --bfile file --pca --chr-set 36 no-xy
+plink2 --bfile A_alb --pca --chr-set 6 --allow-extra-chr --out A_alb
 ```
 Here the –bfile means use a bed file and fam,ped and bim files with the prefix file. The chr-set and no-xy we also have to use here. The –pca part of the command means generate eigenvalues
 
