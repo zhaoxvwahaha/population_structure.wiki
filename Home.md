@@ -1,35 +1,35 @@
 Welcome to the population_structure wiki
-Workshop: population structure
+# Workshop: Population structure
+
 # Backgroud information
 
-The aim is to explore the genetic diversity and population structure of Plasmodium across various geographic regions through genomic analysis. 
-We will explore different ways of assessing population structure (differentiation). You can think of population structure as identifying clusters or groups of more closely related individuals resulting from reduced gene flow among these groups. 
-Populations can be studied to determine if they are structured by using, for example, principal components analysis (PCA)， clustering tools (e.g. admixture) or phylogenetic trees，population differentiation summary statistics (e.g. Fst). 
-These techniques answer questions about how genetic diversity is organized within and across populations, providing insights into evolutionary relationships and potential adaptation to local environmental pressures.
+The aim is to explore the population structure of parasites/vectors across various geographic regions through genomic analysis. 
+We will explore different ways of assessing population structure (differentiation). You can think of population structure as identifying clusters or groups of more closely related individuals among these groups. 
+Examining population structure can give us a great deal of insight into the history and origin of populations. Populations can be studied to determine if they are structured by using, for example, principal components analysis (PCA)， clustering tools (e.g. admixture) or phylogenetic trees，population differentiation summary statistics (e.g. Fst). 
+These techniques answer questions about how genetic diversity is organized within and across populations, providing insights into evolutionary relationships and potential adaptation to local environmental pressures. Now that we have a fully filtered VCF, we can start do some cool analyses with it.
+<img width="734" alt="image" src="https://github.com/user-attachments/assets/f8819985-05f1-4ffd-9597-8a0d6fcc825f">
 
 ## PCA
+First of all we will investigate population structure using principal components analysis. 
 • A dimensionality reduction technique widely used in data analysis, machine learning, and statistics.
 • It’s a powerful tool for visualizing and simplifying high-dimensional data while preserving essential information.
-• PCA achieves this by transforming the original data into a new coordinate system where the axes are called principal components，with each axis eing independent of the next (i.e. there should be no correlation between them).
+• PCA achieves this by transforming the original data into a new coordinate system where the axes are called principal components，with each axis independent of the next (i.e. there should be no correlation between them).
 
-<img width="734" alt="image" src="https://github.com/user-attachments/assets/f8819985-05f1-4ffd-9597-8a0d6fcc825f">
 <img width="253" alt="image" src="https://github.com/user-attachments/assets/18284e98-65ed-49fd-9bc3-a2da9314258e">
 <img width="227" alt="image" src="https://github.com/user-attachments/assets/5d37d008-c835-41f9-9a6a-1724c58e5d3c">
 
-In the context of genetic data, PCA summarizes the major axes of variation in allele frequencies and then produces the coordinates of individuals along these axes.
-Now that we have a fully filtered VCF, we can start do some cool analyses with it. First of all we will investigate population structure using principal components analysis. Examining population structure can give us a great deal of insight into the history and origin of populations. Model-free methods for examining population structure and ancestry, such as principal components analysis are extremely popular in population genomic research. This is because it is typically simple to apply and relatively easy to interpret.
+In the context of genetic data, PCA summarizes the major axes of variation in allele frequencies and then produces the coordinates of individuals along these axes, it's model-free method and is typically simple to apply and relatively easy to interpret.
 
 ## Admixture
 An admixture model reveal how genetic material moves between populations, often correlating with geographic proximity. 
-ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries
+ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries.
 Admixture is a very useful and popular tool to analyse SNP data. It performs an unsupervised clustering of large numbers of samples and allows each individual to be a mixture of clusters.
 ![image](https://github.com/user-attachments/assets/d70917c4-bbac-4232-8181-3baa37035616)
 Genetic admixture occurs when previously isolated populations interbreed resulting in a population that is descended from multiple sources
 
 ## Fst
-Understand the population genomic parameters Fst
-some Genes exhibited high differentiation between populations, indicative of adaptive changes. Detected through fixation index (FST) values and selection metrics across populations, highlighting the role of environmental pressures in shaping genetic diversity.
-A measure of population differentiation due to genetic structure. Fst can be interpreted as measuring how much closer two individuals from the same subpopulation are, compared to the total population.
+
+Some Genes exhibited high differentiation between populations, indicative of adaptive changes. Detected through fixation index (FST) values and selection metrics across populations, highlighting the role of environmental pressures in shaping genetic diversity. Fst can be interpreted as measuring how much closer two individuals from the same subpopulation are, compared to the total population.
 Fst ranges from 0 to 1
 Populations that share many SNPs and have similar allele frequencies have low Fst (close to 0)
 Populations with many SNP differences between them will have high Fst (close to 1)
@@ -42,85 +42,75 @@ Learn how to implement PCA of population structure from a VCF file by **PLINK**
 Learn how to write R code to visulize PCA output
 
 ## Admixture
+Learn how to implement admixture of population structure from a VCF file by **admixture**
 
 ## Fst
-How to estimate Fst from a VCF file
-In this session, we are going to explore how Africans and Americans differ in allele frequencies along chromosome 15. 
-We will learn how to calculate Fst between two populations using vcftools, how to visualize these differences, and how to look for the genomic annotations at the highly diverging loci.
-
-
+How to estimate Fst from a VCF file by **vcftools**
 
 # Softwares and Databases
+
+plink2
+admixture
+vcftools
+bcftools
+Rstudio
 
 # Steps
 
 ## PCA
 
-### Install xx
+### Install plink2
 
-### Running xx
+```bash
+conda install bioconda::plink2
+```
+### Running plink2
 （1）Preparing files in plink
 The first thing we need to do is made a bed file and the associated plink format files using the following command in plink
 
 ```bash
 plink2 --vcf random_50.vcf.gz --make-bed --chr-set 6 --allow-extra-chr --out A_alb
 ```
-这个运行要至少50个样本，或者xxx
-Instead of file.vcf, we will be using the vcf file we have prepared, which contains the SNP calls from multiple individuals. The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. This software was based originally on human data, and so it expects a X/Y chromosome and 23 chromosomes. However if we are using a non human chromosome set, like Leishmania in this case, which has 36 chromosomes, we need to specify this. We can also specify the number of sex chromosomes, which is none in leishmania, and we specify with no-xy
+# the demo file **random_50.vcf.gz** is in /home/zhaohailong/population_structure2
+We will be using the demo vcf file I have prepared, which contains the SNP calls from 50 individuals. 
+The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. This software was based originally on human data, and so it expects a X/Y chromosome and 23 chromosomes. However if we are using a non human chromosome set, like mosquito in this case, which has 6 chromosomes, we need to specify this. 
 
-You should now have files with a suffix bed,fam,ped and bim. If we used a file called file.vcf file would be the prefix
+You should now have files with a suffix bed,fam,ped and bim. 
 <img width="728" alt="image" src="https://github.com/user-attachments/assets/248fb067-01ef-4b26-9ef6-4f00008656a3">
 
+* A_alb.bed -  - this is a binary file necessary for admixture analysis. It is essentially the genotypes of the pruned dataset recoded as 1s and 0s.
+* A_alb.bim - a map file (i.e. information file) of the variants contained in the bed file.
+* A_alb.fam - a map file for the individuals contained in the bed file.
+* <img width="537" alt="image" src="https://github.com/user-attachments/assets/bcf20f29-ddbf-4de4-a0d8-f5368f778584">
 
 （2）Generating eigenvalues
 Using the files plink generated, we can now generate the eigenvalues
 ```bash
 plink2 --bfile A_alb --pca --chr-set 6 --allow-extra-chr --out A_alb
 ```
-Here the –bfile means use a bed file and fam,ped and bim files with the prefix file. The chr-set and no-xy we also have to use here. The –pca part of the command means generate eigenvalues
+Here the –bfile means the prefix of needed files generated by (1) step.  The –pca command means generate eigenvalues
+
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/9a93ceda-4fa9-417c-9ee9-47f49e1e65d3">
 
-### Output
-You will notice that following this command we have two new output files, they will be file.eigenvec and file.eigenval. The eigenval tells you in order of each PC ( so PC1,PC2….) the percentage each eigenvalue contributes to the variance. The eigenvec contains the coordinates for each sample. This file has no headers, and is tab seperated and contains the sample name in columns one and two, and then subsequently the eigenvals for each PC.
-
-These values can then be outputted and used to generate a plot in R
-
-
-
-This analysis allows us to calculate principle components (PCs) that explain the differences between individuals in genetic data. The naming of each of these components is based on the percentage of variation in the data they explain, with PC1 being the most explanatory PC of the data. For instance if PC1 explains 61%, this means that all of the other PCs most account for 39% of the variance observed in the data. PC2 will have the next largest contribution to the genetic variance, for example PC2 may contribute 20%. The overall variance should add up to 100% and so it PC1 and PC2 explain 81% of the variance, the remaining PCs will explain the maining 19%.
-
 * civ_eth.eigenval - the eigenvalues from our analysis
-
 * civ_eth.eigenvec- the eigenvectors from our analysis
 
-* plink binary output
+You will notice that above command we have two new output files, they will be prefix.eigenvec and prefix.eigenval. The eigenval tells you in order of each PC ( so PC1,PC2….) the percentage each eigenvalue contributes to the variance. The eigenvec contains the coordinates for each sample. The naming of each of these components is based on the percentage of variation in the data they explain, with PC1 being the most explanatory PC of the data. 
+<img width="388" alt="image" src="https://github.com/user-attachments/assets/fd68ab55-15a0-467e-8c91-17a455f87ec5">
+For instance if PC1 explains 61%, this means that all of the other PCs most account for 39% of the variance observed in the data. PC2 will have the next largest contribution to the genetic variance, for example PC2 may contribute 20%. The overall variance should add up to 100%.
 
-* civ_eth.bed - the civ_eth bed file - this is a binary file necessary for admixture analysis. It is essentially the genotypes of the pruned dataset recoded as 1s and 0s.
+### Tranfer A_alb.eigenvec on server to local computer
 
-* civ_eth.bim - a map file (i.e. information file) of the variants contained in the bed file.
-
-* civ_eth.fam - a map file for the individuals contained in the bed file.
-* <img width="537" alt="image" src="https://github.com/user-attachments/assets/bcf20f29-ddbf-4de4-a0d8-f5368f778584">
-
+See previous course () for guide if you forget it. 
 
 ### Plotting the PCA output
 Next we turn to R to plot the analysis we have produced!
 
-Setting up the R environment First load the tidyverse package and ensure you have moved the plink output into the working directory you are operating in. You may want to set up an RStudio Project to manage this analysis. See here for a guide on how to do this.
-```bash
-```
-Now that we have done our housekeeping, we have everything in place to actually visualize the data properly. First we will plot the eigenvalues. It is quite straightforward to translate these into percentage variance explained (although note, you could just plot these raw if you wished).
-```bash
-```
-Cumulatively, they explain 100% of the variance but PC1, PC2 and possible PC3 together explain about 30% of the variance. We could calculate this with the cumsum function, like so:
-```bash
-```
-Next we move on to actually plotting our PCA. Given the work we did earlier to get our data into shape, this doesn’t take much effort at all.
 ```bash
 library(ggplot2)
 eigenvec <- read.table("/Users/zhaohailong/Desktop/A_alb.eigenvec", header = F)
 colnames(eigenvec) <- c("FID", "IID", paste0("PC", 1:(ncol(eigenvec) - 2)))
-# Assign FID based on conditions
+# Assign FID based on conditions, randomly assign each sample to some groups (in your future data, this group is likely to be geographic locations)
 eigenvec$FID <- ifelse(eigenvec$IID == "M19SYYW1343", "A",
                        ifelse(eigenvec$IID == "21HNDZ8YW1003", "B", "C"))
 eigenval <- scan("/Users/zhaohailong/Desktop/A_alb.eigenval")
@@ -138,22 +128,16 @@ ggplot(eigenvec, aes(x = PC1, y = PC2)) +
 
 
 ## Admixture
-
-### Install xx
-
-### Running xx
-（1）Generating the input file
-It's very easy to generate the input file from a VCF containing such SNPs
-
-Generate the input file in plink format, that we have already used for PCA
-
-plink --vcf /home/data/vcf/$FILE.vcf.gz --make-bed --out $FILE --allow-extra-chr
-**# ADMIXTURE does not accept chromosome names that are not human chromosomes. 
+### install
 ```bash
-admixture --cv A_alb.bed 3 >admixture.log3.out
+conda install bioconda::admixture
 ```
-<img width="525" alt="image" src="https://github.com/user-attachments/assets/1bb01ca6-d032-4fe2-8439-01c77d49d77f">
 
+### Admixture analysis
+（1）Generating the input file
+
+We have already generated the input file in plink format in previous PCA training
+But admixture does not accept chromosome names that are not human chromosomes. 
 We will thus just exchange the first column by 0**
 
 ```bash
@@ -168,10 +152,15 @@ mv A_alb.bim.tmp A_alb.bim
 The basic syntax is dead-easy: 
 admixture --cv $INPUT.bed $K >log2.out
 Here $K is a number indicating the number of clusters you want to infer.
+
+```bash
+admixture --cv A_alb.bed 3 >admixture.log3.out
+```
+<img width="525" alt="image" src="https://github.com/user-attachments/assets/1bb01ca6-d032-4fe2-8439-01c77d49d77f">
+
 it produces two files with endings .$K.Q and .$K.P.
 .Q which contains cluster assignments for each individual and .P which contains for each SNP the population allele frequencies.
-```bash
-```
+
 <img width="658" alt="image" src="https://github.com/user-attachments/assets/400bc319-f23b-4426-8974-f36ec84302bb">
 <img width="447" alt="image" src="https://github.com/user-attachments/assets/44cd0464-bee8-4d4f-baed-d61d975aec97">
 
@@ -187,7 +176,7 @@ done
 If things run successfully, you should now have a .Q and a .P file in your output directory for every K that you ran.
 <img width="572" alt="image" src="https://github.com/user-attachments/assets/76265b11-00bd-4119-9dc2-b92cf022e83d">
 
-To identify the best value of k clusters which is the value with lowest cross-validation error, we need to collect the cv errors. Below are three different ways to extract the number of K and the CV error for each corresponding K. Like we said at the start of the course, there are many ways to achieve the same thing in bioinformatics!
+To identify the best value of k clusters which is the value with lowest cross-validation error, we need to collect the cv errors. Below are three different ways to extract the number of K and the CV error for each corresponding K. There are many ways to achieve the same thing in bioinformatics!
 ```bash
 awk '/CV/ {print $3,$4}' *out | cut -c 4,7-20 > $FILE.cv.error
 grep "CV" *out | awk '{print $3,$4}' | sed -e 's/(//;s/)//;s/://;s/K=//'  > $FILE.cv.error
@@ -195,7 +184,9 @@ grep "CV" *out | awk '{print $3,$4}' | cut -c 4,7-20 > $FILE.cv.error
 ```
 <img width="851" alt="image" src="https://github.com/user-attachments/assets/6d999ec0-9eb4-4bd6-8270-741a23f1c93e">
 
-（4）Visulize output in R
+## Visulize output in R
+The demo vcf file we used only have 50 samples and the fst are too small, in order to visualize population structure more clearly , here we'll use another admixture output file which with more samples.
+
 Here is the code for making the typical ADMIXTURE-barplot for K=3:
 ```bash
 # Load data
@@ -268,170 +259,89 @@ ggplot(Q_data_long, aes(x = Individual, y = Proportion, fill = Cluster)) +
 ```
 <img width="772" alt="image" src="https://github.com/user-attachments/assets/78b2a469-5b51-42d7-b0a4-c44fa0d6475c">
 
-### Output
 
 ## Fst
-
-### Install xx
-vcftools
-
-### Running xx
-Assessing genetic diversity almost always starts with an analysis of a parameter such as FST. We will use the data set named CIV_ETH.vcf.gz containing xx individuals from region 1 and 2 from xxx. 
-Fst is a statistical measure that tells us how different are two populations at the genetic level. It can be calculated for a single site, over a window (average across sites in the window), or across the entire genome
-<img width="814" alt="image" src="https://github.com/user-attachments/assets/b5ae33ea-b416-4df9-a84d-e7f55d35f0ef">
+Assessing genetic diversity almost always starts with an analysis of a parameter such as FST. 
+### Install vcftools
 ```bash
-vcftools --gzvcf /home/genomics/workshop_materials/population_genomics/chr15.pan.fa.a2fb268.4030258.6a1ecc2.smooth.reliable.vcf.gz \
-    --weir-fst-pop ../../metadata/afr.onlyid\
-    --weir-fst-pop ../../metadata/amr.onlyid \
-    --fst-window-size 10000 \
-    --out afr-amr.w10k 
-
-## --weir-fst-pop specify a file that contain lists of individuals (one per line) that are members of a population. 
-## The function will work with multiple populations if multiple --weir-fst-pop arguments are used.
-
-## --fst-window-size indicate the size of the window in base pairs.
-
-## --out afr-amr.w10k  give a meaningful name to the output, I choose the population pair 'afr-amr', 'w' for windows, '10k' window size. 
-## It could be called 'banana', it won't matter.
-```
-
-Here is the bash script that uses bcftools and shuf to randomly split the samples from a VCF file into two groups for Fst calculation without worrying about equal division.
-
-```bash
-# Step 1: Extract the sample list from the VCF file
-bcftools query -l my.vcf > all_samples.txt
 conda install bcftools
-bcftools: error while loading shared libraries: libgsl.so.25: cannot open shared object file: No such file or directory
+# but when you encounter this kind of error
+# bcftools: error while loading shared libraries: libgsl.so.25: cannot open shared object file: No such file or directory
 Solution : Use Conda to Install GSL and bcftools
 You can install both bcftools and its dependencies in an isolated environment.
 conda create -n bcf -c bioconda -c conda-forge bcftools
 conda activate bcf
+```
+### Running vcftools
 
-# Step 2: Shuffle the sample list randomly
+Fst is a statistical measure that tells us how different are two populations at the genetic level. It can be calculated for a single site, over a window (average across sites in the window), or across the entire genome.
+
+<img width="814" alt="image" src="https://github.com/user-attachments/assets/b5ae33ea-b416-4df9-a84d-e7f55d35f0ef">
+
+Firstly, we randomly split the samples from a VCF file into two groups for Fst calculation.
+
+```bash
+(1) Extract the sample list from the VCF file and saves them to all_samples.txt
+bcftools query -l random_50.vcf.gz > all_samples.txt
+
+(2) Shuffle the sample list randomly
 shuf all_samples.txt -o shuffled_samples.txt
+#randomly shuffles the sample list from all_samples.txt and outputs the result to shuffled_samples.txt. This step ensures the samples are randomly ordered before splitting
 
-# Step 3: Split the shuffled sample list into two files
+(3) Split the shuffled sample list into two files
 # The `split` command will divide the shuffled file into two parts (approximately equal)
 split -n l/2 shuffled_samples.txt population_list
-
 ```
 <img width="727" alt="image" src="https://github.com/user-attachments/assets/96857e20-088a-450e-bc90-e095f87f48e1">
-
-Explanation
-Extract sample list: The command bcftools query -l my.vcf > all_samples.txt extracts all sample names from the VCF file (my.vcf) and saves them to all_samples.txt. This file contains a list of all samples in the VCF.
-
-Shuffle sample list: The command shuf all_samples.txt -o shuffled_samples.txt randomly shuffles the sample list from all_samples.txt and outputs the result to shuffled_samples.txt. This step ensures the samples are randomly ordered before splitting.
-
-Split into two files: The command split -n l/2 shuffled_samples.txt population_list divides the shuffled sample list into two files, named population_lista and population_listb (by default). This split command will approximate an even split but doesn’t enforce exact equality in sample count. For odd-numbered sample lists, one file may have one more sample than the other.
+#named population_lista and population_listb (by default)
 
 Now, you can use these two files (population_lista and population_listb) as input for vcftools to calculate Fst values between the two randomly generated groups.
 
-**Example Fst Calculation Command**
+(4) Fst Calculation
+
+```bash
 vcftools --gzvcf random_50.vcf.gz --weir-fst-pop population_listaa --weir-fst-pop population_listab --out popa_vs_popb_FST
 
+## --weir-fst-pop specify a file that contain lists of individuals (one per line) that are members of a population. 
+## The function will work with multiple populations if multiple --weir-fst-pop arguments are used.
+```
 <img width="664" alt="image" src="https://github.com/user-attachments/assets/bf17ac8e-5b64-47be-97af-9342a9b0aa2a">
 
+Or we can calculate the fst in each genomic window
 
-### Output 
+```bash
+vcftools --gzvcf random_50.vcf.gz --weir-fst-pop population_listaa --weir-fst-pop population_listab --fst-window-size 10000 --out popa_vs_popb_FST_window
+
+## --fst-window-size indicate the size of the window in base pairs.
+```
+<img width="741" alt="image" src="https://github.com/user-attachments/assets/88ed6c39-3dc6-47fc-9f4c-8ae64608f1c4">
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/7c26a825-322b-4fbb-bfb6-1b3ba0d81329">
+
+The first line of the files says that: In the first 10kb from 20001 to 30000 there are 212 variants and the weighted avearge Fst is 0.3
+WEIR_AND_COCKERHAM_FST: Site-specific Fst using Weir and Cockerham’s method.
+BIN_START and BIN_END: Define the start and end of each genomic window.
+N_VARIANTS: Number of variants in each window.
+WEIGHTED_FST: Weighted Fst value for each window.
+MEAN_FST: Mean Fst value across all variants in each window.
+
+(5) Select your interested site or region with high Fst 
+**Fst along the chromosome**
 Genetic divergence between populations may also vary along a genome，We are interested in loci with high value of Fst because they can be indicative of population-specific genetics features, as the result of genetic drift of natural selection
 <img width="604" alt="image" src="https://github.com/user-attachments/assets/a2bd3cb2-ddaa-4f32-bd2d-ded706357d30">
-
-This will produce：
-afr-amr.w10k.log
-afr-amr.w10k.windowed.weir.fst
-
-cat afr-amr.w10k.windowed.weir.fst | column -t | less -S 
-## the column -t indent the columns to improve readability
-
-you should see this：
-<img width="483" alt="image" src="https://github.com/user-attachments/assets/1978fd7a-d9a3-43c0-9cdf-7021ad312a7e">
-The first line of the files says that: In the first 10kb from 20001 to 30000 there are 212 variants and the weighted avearge Fst is 0.3
-
-The FST is calculated using the following formula:
-F_ST = (Σ_i (H_e_i - H_o_i) / H_e_i) / (Σ_i S_i / (n_i*(n_i - 1))) where i represents each population, H_e_i is the expected heterozygosity, H_o_i is the observed heterozygosity, S_i is the number of polymorphic sites, n_i is the number of individuals in the population, and the summation is over all populations.
-
-The Weighted FST is then computed by multiplying the unweighted FST by the harmonic mean of the number of individuals in each population:
-F_ST_W = F_ST * (n_1 * n_2 * ... * n_k) / (Σ_i n_i) where k is the number of populations, and n_i is the number of individuals in population i.
-
-（1）Fst along the chromosome
 Create a plot of the results by R code, offering an at-a-glance overview of the chromosome's status. 
 
 <img width="514" alt="image" src="https://github.com/user-attachments/assets/74a4d8ea-e6ac-4c59-b886-4927f71ce12f">
 
-（2）Look up for highly differentiated regions
+**Look up for highly differentiated regions**
 We are interested in loci with high value of Fst because they can be indicative of population-specific genetics features, as the result of genetic drift of natural selection. Filter the files with the Fsts for WEIGHTED_FST and/or MEAN_FST greather than a threshold you like. We can use awk, a powerful programming language and command-line tool used in Unix and Unix-like systems for processing and analyzing text files, particularly useful for manipulating data, generating reports, and performing complex pattern matching.
 
-Looking at previous plot it would be interesting to filter for WEIGHTED_FST> 0.4 or MEAN_FST>0.2:
+For example, filter for WEIGHTED_FST> 0.2 or MEAN_FST>0.1:
 
 ```bash
-awk 'NR==1 || $5 > 0.4' afr-amr.w10k.windowed.weir.fst > highWeightedFst.list
-
+sort -k5 -r popa_vs_popb_FST_window.windowed.weir.fst |less -S
+awk 'NR==1 || $5 > 0.2' popa_vs_popb_FST_window.windowed.weir.fst > highWeightedFst.list
 ## NR==1 retain the header   
-## $5 >0.4 filters the fifth column, i.e. the WEIGHTED_FST, for values greather than 0.4 
-
-awk 'NR==1 || $6 > 0.2' afr-amr.w10k.windowed.weir.fst > highMeanFst.list 
+## $5 >0.2 filters the fifth column, i.e. the WEIGHTED_FST, for values greather than 0.2 
+awk 'NR==1 || $6 > 0.1' popa_vs_popb_FST_window.windowed.weir.fst > highMeanFst.list 
 ```
-
-```bash
-conda install bioconda::plink2
-```
-
-```bash
-plink2 --vcf random_50.vcf.gz --make-bed --chr-set 6 --allow-extra-chr --out A_alb
-```
-
-```bash
-plink2 --bfile A_alb --pca --chr-set 6 --allow-extra-chr --out A_alb
-```
-
-生成的文件导出到本地，用R进行可视化
-
-plink.pca.r
-
-```bash
-xxx
-```
-
-```bash
-conda install bioconda::admixture
-```
-
-# Generate the input file in plink format
-
-```bash
-plink --vcf /home/data/vcf/$FILE.vcf.gz --make-bed --out $FILE --allow-extra-chr
-```
-
-# ADMIXTURE does not accept chromosome names that are not human chromosomes. We will thus just exchange the first column by 0
-
-```bash
-awk '{$1="0";print $0}' $FILE.bim > $FILE.bim.tmp
-mv $FILE.bim.tmp $FILE.bim
-```
-
-```bash
-admixture --cv A_alb.bed 3 > admix.log3.out
-```
-
-```bash
-admixture --cv A_alb.bed 3 > admix.log3.out
-```
-
-```bash
-for i in {4..6}; 
-do admixture --cv A_alb.bed $i >admix.log${i}.out;
-done
-```
-
-
-# admixture.R
-
-```bash
-xxx
-```
-
-
-
-
-
-
