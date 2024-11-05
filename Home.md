@@ -295,6 +295,43 @@ vcftools --gzvcf /home/genomics/workshop_materials/population_genomics/chr15.pan
 ## It could be called 'banana', it won't matter.
 ```
 
+Here is the bash script that uses bcftools and shuf to randomly split the samples from a VCF file into two groups for Fst calculation without worrying about equal division.
+
+```bash
+# Step 1: Extract the sample list from the VCF file
+bcftools query -l my.vcf > all_samples.txt
+conda install bcftools
+bcftools: error while loading shared libraries: libgsl.so.25: cannot open shared object file: No such file or directory
+Solution : Use Conda to Install GSL and bcftools
+You can install both bcftools and its dependencies in an isolated environment.
+conda create -n bcf -c bioconda -c conda-forge bcftools
+conda activate bcf
+
+# Step 2: Shuffle the sample list randomly
+shuf all_samples.txt -o shuffled_samples.txt
+
+# Step 3: Split the shuffled sample list into two files
+# The `split` command will divide the shuffled file into two parts (approximately equal)
+split -n l/2 shuffled_samples.txt population_list
+
+```
+<img width="727" alt="image" src="https://github.com/user-attachments/assets/96857e20-088a-450e-bc90-e095f87f48e1">
+
+Explanation
+Extract sample list: The command bcftools query -l my.vcf > all_samples.txt extracts all sample names from the VCF file (my.vcf) and saves them to all_samples.txt. This file contains a list of all samples in the VCF.
+
+Shuffle sample list: The command shuf all_samples.txt -o shuffled_samples.txt randomly shuffles the sample list from all_samples.txt and outputs the result to shuffled_samples.txt. This step ensures the samples are randomly ordered before splitting.
+
+Split into two files: The command split -n l/2 shuffled_samples.txt population_list divides the shuffled sample list into two files, named population_lista and population_listb (by default). This split command will approximate an even split but doesn’t enforce exact equality in sample count. For odd-numbered sample lists, one file may have one more sample than the other.
+
+Now, you can use these two files (population_lista and population_listb) as input for vcftools to calculate Fst values between the two randomly generated groups.
+
+**Example Fst Calculation Command**
+vcftools --gzvcf random_50.vcf.gz --weir-fst-pop population_listaa --weir-fst-pop population_listab --out popa_vs_popb_FST
+
+<img width="664" alt="image" src="https://github.com/user-attachments/assets/bf17ac8e-5b64-47be-97af-9342a9b0aa2a">
+
+
 ### Output 
 Genetic divergence between populations may also vary along a genome，We are interested in loci with high value of Fst because they can be indicative of population-specific genetics features, as the result of genetic drift of natural selection
 <img width="604" alt="image" src="https://github.com/user-attachments/assets/a2bd3cb2-ddaa-4f32-bd2d-ded706357d30">
