@@ -10,22 +10,21 @@ These techniques answer questions about how genetic diversity is organized withi
 ## PCA
 • A dimensionality reduction technique widely used in data analysis, machine learning, and statistics.
 • It’s a powerful tool for visualizing and simplifying high-dimensional data while preserving essential information.
-• PCA achieves this by transforming the original data into a new coordinate system where the axes are called principal components，with each axis eing independent of the next (i.e. there should be no correlation between them).
+• PCA achieves this by transforming the original data into a new coordinate system where the axes are called principal components，with each axis eing independent of the next (i.e. there should be no correlation between them).
 
 <img width="734" alt="image" src="https://github.com/user-attachments/assets/f8819985-05f1-4ffd-9597-8a0d6fcc825f">
 <img width="253" alt="image" src="https://github.com/user-attachments/assets/18284e98-65ed-49fd-9bc3-a2da9314258e">
 <img width="227" alt="image" src="https://github.com/user-attachments/assets/5d37d008-c835-41f9-9a6a-1724c58e5d3c">
-![image](https://github.com/user-attachments/assets/8e20f8bc-67f9-43d7-ac4f-e9f918d7d50c)
 
 In the context of genetic data, PCA summarizes the major axes of variation in allele frequencies and then produces the coordinates of individuals along these axes.
 Now that we have a fully filtered VCF, we can start do some cool analyses with it. First of all we will investigate population structure using principal components analysis. Examining population structure can give us a great deal of insight into the history and origin of populations. Model-free methods for examining population structure and ancestry, such as principal components analysis are extremely popular in population genomic research. This is because it is typically simple to apply and relatively easy to interpret.
 
 ## Admixture
 An admixture model reveal how genetic material moves between populations, often correlating with geographic proximity. 
-ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries
-Admixture is a very useful and popular tool to analyse SNP data. It performs an unsupervised clustering of large numbers of samples and allows each individual to be a mixture of clusters.
+ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries
+Admixture is a very useful and popular tool to analyse SNP data. It performs an unsupervised clustering of large numbers of samples and allows each individual to be a mixture of clusters.
 ![image](https://github.com/user-attachments/assets/d70917c4-bbac-4232-8181-3baa37035616)
-Genetic admixture occurs when previously isolated populations interbreed resulting in a population that is descended from multiple sources
+Genetic admixture occurs when previously isolated populations interbreed resulting in a population that is descended from multiple sources
 
 ## Fst
 Understand the population genomic parameters Fst
@@ -70,6 +69,8 @@ plink2 --vcf random_50.vcf.gz --make-bed --chr-set 6 --allow-extra-chr --out A_a
 Instead of file.vcf, we will be using the vcf file we have prepared, which contains the SNP calls from multiple individuals. The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. This software was based originally on human data, and so it expects a X/Y chromosome and 23 chromosomes. However if we are using a non human chromosome set, like Leishmania in this case, which has 36 chromosomes, we need to specify this. We can also specify the number of sex chromosomes, which is none in leishmania, and we specify with no-xy
 
 You should now have files with a suffix bed,fam,ped and bim. If we used a file called file.vcf file would be the prefix
+<img width="728" alt="image" src="https://github.com/user-attachments/assets/248fb067-01ef-4b26-9ef6-4f00008656a3">
+
 
 （2）Generating eigenvalues
 Using the files plink generated, we can now generate the eigenvalues
@@ -77,6 +78,7 @@ Using the files plink generated, we can now generate the eigenvalues
 plink2 --bfile A_alb --pca --chr-set 6 --allow-extra-chr --out A_alb
 ```
 Here the –bfile means use a bed file and fam,ped and bim files with the prefix file. The chr-set and no-xy we also have to use here. The –pca part of the command means generate eigenvalues
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/9a93ceda-4fa9-417c-9ee9-47f49e1e65d3">
 
 ### Output
 You will notice that following this command we have two new output files, they will be file.eigenvec and file.eigenval. The eigenval tells you in order of each PC ( so PC1,PC2….) the percentage each eigenvalue contributes to the variance. The eigenvec contains the coordinates for each sample. This file has no headers, and is tab seperated and contains the sample name in columns one and two, and then subsequently the eigenvals for each PC.
@@ -98,6 +100,8 @@ This analysis allows us to calculate principle components (PCs) that explain the
 * civ_eth.bim - a map file (i.e. information file) of the variants contained in the bed file.
 
 * civ_eth.fam - a map file for the individuals contained in the bed file.
+* <img width="537" alt="image" src="https://github.com/user-attachments/assets/bcf20f29-ddbf-4de4-a0d8-f5368f778584">
+
 
 ### Plotting the PCA output
 Next we turn to R to plot the analysis we have produced!
@@ -113,6 +117,22 @@ Cumulatively, they explain 100% of the variance but PC1, PC2 and possible PC3 to
 ```
 Next we move on to actually plotting our PCA. Given the work we did earlier to get our data into shape, this doesn’t take much effort at all.
 ```bash
+library(ggplot2)
+eigenvec <- read.table("/Users/zhaohailong/Desktop/A_alb.eigenvec", header = F)
+colnames(eigenvec) <- c("FID", "IID", paste0("PC", 1:(ncol(eigenvec) - 2)))
+# Assign FID based on conditions
+eigenvec$FID <- ifelse(eigenvec$IID == "M19SYYW1343", "A",
+                       ifelse(eigenvec$IID == "21HNDZ8YW1003", "B", "C"))
+eigenval <- scan("/Users/zhaohailong/Desktop/A_alb.eigenval")
+variance_explained <- eigenval / sum(eigenval) * 100
+variance_labels <- paste0("PC", 1:2, " (", round(variance_explained[1:2], 2), "%)")
+# Plot PC1 vs PC2
+ggplot(eigenvec, aes(x = PC1, y = PC2)) +
+  geom_point(aes(color = as.factor(FID))) +  # Optional: color points by FID
+  labs(x = variance_labels[1], y = variance_labels[2]) +
+  ggtitle("PCA Plot of Aedes albopictus Samples") +
+  theme_minimal() +
+  theme(legend.title = element_blank())
 ```
 
 ## Admixture
@@ -122,27 +142,39 @@ Next we move on to actually plotting our PCA. Given the work we did earlier to g
 ### Running xx
 （1）Generating the input file
 It's very easy to generate the input file from a VCF containing such SNPs
-# Generate the input file in plink format, that we have already used for PCA
+
+Generate the input file in plink format, that we have already used for PCA
 
 plink --vcf /home/data/vcf/$FILE.vcf.gz --make-bed --out $FILE --allow-extra-chr
-# ADMIXTURE does not accept chromosome names that are not human chromosomes. We will thus just exchange the first column by 0
-awk '{$1="0";print $0}' $FILE.bim > $FILE.bim.tmp
-mv $FILE.bim.tmp $FILE.bim
+**# ADMIXTURE does not accept chromosome names that are not human chromosomes. 
+```bash
+admixture --cv A_alb.bed 3 >admixture.log3.out
+```
+<img width="525" alt="image" src="https://github.com/user-attachments/assets/1bb01ca6-d032-4fe2-8439-01c77d49d77f">
+
+We will thus just exchange the first column by 0**
 
 ```bash
-
+awk '{$1="0";print $0}' A_alb.bim > A_alb.bim.tmp
+head A_alb.bim.tmp
+mv A_alb.bim.tmp A_alb.bim
 ```
+<img width="516" alt="image" src="https://github.com/user-attachments/assets/1a031ec3-19be-4ed8-88fa-60dbbcfd6edc">
+
 （2）Running Admixture
 
-The basic syntax is dead-easy: 
-admixture --cv $INPUT.bed $K >log2.out
-Here $K is a number indicating the number of clusters you want to infer.
-it produces two files with endings .$K.Q and .$K.P.
+The basic syntax is dead-easy: 
+admixture --cv $INPUT.bed $K >log2.out
+Here $K is a number indicating the number of clusters you want to infer.
+it produces two files with endings .$K.Q and .$K.P.
 .Q which contains cluster assignments for each individual and .P which contains for each SNP the population allele frequencies.
 ```bash
 ```
+<img width="658" alt="image" src="https://github.com/user-attachments/assets/400bc319-f23b-4426-8974-f36ec84302bb">
+<img width="447" alt="image" src="https://github.com/user-attachments/assets/44cd0464-bee8-4d4f-baed-d61d975aec97">
+
 （3）How do we know what number of clusters K to use? 
-We should run several numbers of clusters, e.g. all numbers between K=3 and K=12 for a start. Then, admixture has a built-in method to evaluate a “cross-validation error” for each K. Computing this “cross-validation error” requires simply to give the flag --cv right after the call to admixture.
+We should run several numbers of clusters, e.g. all numbers between K=3 and K=12 for a start. Then, admixture has a built-in method to evaluate a “cross-validation error” for each K. Computing this “cross-validation error” requires simply to give the flag --cv right after the call to admixture.
 Let’s now run it in a for loop with K=3 to K=5 and direct the output into log files 
 ```bash
 for i in {3..5}
@@ -150,23 +182,91 @@ for i in {3..5}
  admixture --cv $FILE.bed $i > log${i}.out
 done
 ```
-If things run successfully, you should now have a .Q and a .P file in your output directory for every K that you ran.
+If things run successfully, you should now have a .Q and a .P file in your output directory for every K that you ran.
+<img width="572" alt="image" src="https://github.com/user-attachments/assets/76265b11-00bd-4119-9dc2-b92cf022e83d">
+
 To identify the best value of k clusters which is the value with lowest cross-validation error, we need to collect the cv errors. Below are three different ways to extract the number of K and the CV error for each corresponding K. Like we said at the start of the course, there are many ways to achieve the same thing in bioinformatics!
 ```bash
 awk '/CV/ {print $3,$4}' *out | cut -c 4,7-20 > $FILE.cv.error
 grep "CV" *out | awk '{print $3,$4}' | sed -e 's/(//;s/)//;s/://;s/K=//'  > $FILE.cv.error
 grep "CV" *out | awk '{print $3,$4}' | cut -c 4,7-20 > $FILE.cv.error
-done
 ```
+<img width="851" alt="image" src="https://github.com/user-attachments/assets/6d999ec0-9eb4-4bd6-8270-741a23f1c93e">
 
 （4）Visulize output in R
-Here is the code for making the typical ADMIXTURE-barplot for K=6:
+Here is the code for making the typical ADMIXTURE-barplot for K=3:
 ```bash
+# Load data
+Q_data <- read.table("/Users/zhaohailong/Desktop/admixture.Aedes_albopictus_output.3.Q", header = FALSE)
+# Rename columns to represent clusters
+colnames(Q_data) <- c("Cluster1", "Cluster2", "Cluster3")
+# Add an individual identifier
+Q_data$Individual <- 1:nrow(Q_data)
+# Reshape data for ggplot2
+Q_data_long <- melt(Q_data, id.vars = "Individual", variable.name = "Cluster", value.name = "Proportion")
+# Create bar plot，by default, the bar plot in the code above will display individuals in the order they appear in the .Q file. 
+ggplot(Q_data_long, aes(x = factor(Individual), y = Proportion, fill = Cluster)) +
+  geom_bar(stat = "identity",width = 1) +
+  labs(x = "Individuals", y = "Ancestry Proportion", title = "Admixture Plot (K=3)") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(),  # Remove x-axis labels for clarity
+        axis.ticks.x = element_blank())
 ```
+<img width="770" alt="image" src="https://github.com/user-attachments/assets/d84c8369-3952-4b26-b2d4-8a7b906678c1">
+
+```bash
+# Perform hierarchical clustering based on ancestry proportions
+distance_matrix <- dist(Q_data[, 1:3])  # Only use Cluster columns for clustering
+cluster_order <- hclust(distance_matrix)$order
+Q_data <- Q_data[cluster_order, ]
+Q_data$Individual <- factor(Q_data$Individual, levels = Q_data$Individual)
+Q_data_long <- melt(Q_data, id.vars = "Individual", variable.name = "Cluster", value.name = "Proportion")
+# Plot with clustering-based order
+ggplot(Q_data_long, aes(x = Individual, y = Proportion, fill = Cluster)) +
+  geom_bar(stat = "identity", width = 1) +
+  labs(x = "Individuals", y = "Ancestry Proportion", title = "Admixture Plot (Clustered Order)") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+```
+<img width="773" alt="image" src="https://github.com/user-attachments/assets/bc56aa1f-34a4-4436-a4a2-873ed968cfa6">
+
+```bash
+# Randomly assign each individual to one of five regions
+regions <- c("Region1", "Region2", "Region3", "Region4", "Region5")
+Q_data$Region <- sample(regions, nrow(Q_data), replace = TRUE)
+# Reorder data by Region for grouping in the plot
+Q_data <- Q_data[order(Q_data$Region), ]
+Q_data$Individual <- factor(Q_data$Individual, levels = Q_data$Individual)
+# Reshape data for plotting
+Q_data_long <- melt(Q_data, id.vars = c("Individual", "Region"), variable.name = "Cluster", value.name = "Proportion")
+# Plot the barplot grouped by Region
+ggplot(Q_data_long, aes(x = Individual, y = Proportion, fill = Cluster)) +
+  geom_bar(stat = "identity", position = "stack", width = 1) +  # Set width to 1
+  facet_grid(~ Region, scales = "free_x", space = "free_x") +
+  labs(x = "Individuals", y = "Ancestry Proportion", title = "Admixture Plot by Region") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(), 
+        axis.ticks.x = element_blank(),
+        strip.text = element_text(size = 10))
+```
+<img width="774" alt="image" src="https://github.com/user-attachments/assets/111ccbc7-f95a-4610-88eb-a0665cdb3f6e">
+
+# Change different color
+```bash
+library(RColorBrewer)
+ggplot(Q_data_long, aes(x = Individual, y = Proportion, fill = Cluster)) +
+  geom_bar(stat = "identity",position="stack", width = 1, alpha = 0.8) + #alpha is ratio of transparency
+  facet_grid(~ Region, scales = "free_x", space = "free_x") +
+  scale_fill_brewer(palette = "Set3") +  # use the Set 3 color schemes of RColorBrewer
+  #OR# scale_fill_manual(values = c("#FF6B6B", "#4ECDC4", "#556270")) +  # assign color by yourself
+  labs(x = "Individuals", y = "Ancestry Proportion", title = "Admixture Plot (K=3)") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+```
+<img width="772" alt="image" src="https://github.com/user-attachments/assets/78b2a469-5b51-42d7-b0a4-c44fa0d6475c">
 
 ### Output
-![image](https://github.com/user-attachments/assets/203ff3a0-61b5-41f4-8b1d-5398e72b6d98)
-
 
 ## Fst
 
