@@ -130,10 +130,12 @@ variance_labels <- paste0("PC", 1:2, " (", round(variance_explained[1:2], 2), "%
 ggplot(eigenvec, aes(x = PC1, y = PC2)) +
   geom_point(aes(color = as.factor(FID))) +  # Optional: color points by FID
   labs(x = variance_labels[1], y = variance_labels[2]) +
-  ggtitle("PCA Plot of Aedes albopictus Samples") +
+  ggtitle("PCA Plot of mosquito/parasite Samples") +
   theme_minimal() +
   theme(legend.title = element_blank())
 ```
+<img width="510" alt="image" src="https://github.com/user-attachments/assets/26b1539d-3031-4d66-8145-316d85f2a3e9">
+
 
 ## Admixture
 
