@@ -140,7 +140,7 @@ ggplot(eigenvec, aes(x = PC1, y = PC2)) +
 
 
 ## Admixture
-### install
+### Install
 ```bash
 conda install bioconda::admixture
 ```
