@@ -6,7 +6,7 @@ Welcome to the population_structure wiki
 The aim is to explore the population structure of parasites/vectors across various geographic regions through genomic analysis. 
 We will explore different ways of assessing population structure (differentiation). You can think of population structure as identifying clusters or groups of more closely related individuals among these groups. 
 Examining population structure can give us a great deal of insight into the history and origin of populations. Populations can be studied to determine if they are structured by using, for example, principal components analysis (PCA)， clustering tools (e.g. admixture) or phylogenetic trees，population differentiation summary statistics (e.g. Fst). 
-These techniques answer questions about how genetic diversity is organized within and across populations, providing insights into evolutionary relationships and potential adaptation to local environmental pressures. Now that we have a fully filtered VCF, we can start do some cool analyses with it.
+These techniques answer questions about how genetic diversity is organized within and across populations, providing insights into evolutionary relationships and potential adaptation to local environmental pressures. 
 <img width="734" alt="image" src="https://github.com/user-attachments/assets/f8819985-05f1-4ffd-9597-8a0d6fcc825f">
 
 ## PCA
@@ -25,6 +25,7 @@ An admixture model reveal how genetic material moves between populations, often 
 ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries.
 Admixture is a very useful and popular tool to analyse SNP data. It performs an unsupervised clustering of large numbers of samples and allows each individual to be a mixture of clusters.
 ![image](https://github.com/user-attachments/assets/d70917c4-bbac-4232-8181-3baa37035616)
+
 Genetic admixture occurs when previously isolated populations interbreed resulting in a population that is descended from multiple sources
 
 ## Fst
@@ -36,6 +37,8 @@ Populations with many SNP differences between them will have high Fst (close to 
 <img width="343" alt="image" src="https://github.com/user-attachments/assets/c0076acc-20f9-459c-9549-e4253d9d1648">
 
 # Objectives
+
+Now that we have a fully filtered VCF, we can start do some cool analyses with it.
 
 ## PCA
 Learn how to implement PCA of population structure from a VCF file by **PLINK**
