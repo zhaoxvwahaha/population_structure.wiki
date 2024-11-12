@@ -24,6 +24,7 @@ In the context of genetic data, PCA summarizes the major axes of variation in al
 An admixture model reveal how genetic material moves between populations, often correlating with geographic proximity. 
 ADMIXTURE is a clustering software with the aim to infer populations and individual ancestries.
 Admixture is a very useful and popular tool to analyse SNP data. It performs an unsupervised clustering of large numbers of samples and allows each individual to be a mixture of clusters.
+
 ![image](https://github.com/user-attachments/assets/d70917c4-bbac-4232-8181-3baa37035616)
 
 Genetic admixture occurs when previously isolated populations interbreed resulting in a population that is descended from multiple sources
