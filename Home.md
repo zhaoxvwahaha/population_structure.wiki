@@ -46,10 +46,13 @@ Now that we have a fully filtered VCF, we can start do some cool analyses with i
 
 ## PCA
 Learn how to implement PCA of population structure from a VCF file by **PLINK**
+
 Learn how to write R code to visulize PCA output
 
 ## Admixture
 Learn how to implement admixture of population structure from a VCF file by **admixture**
+
+Learn how to write R code to visulize Admixture output
 
 ## Fst
 How to estimate Fst from a VCF file by **vcftools**
