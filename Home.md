@@ -35,9 +35,9 @@ Genetic admixture occurs when previously isolated populations interbreed resulti
 ## Fst
 
 Some Genes exhibited high differentiation between populations, indicative of adaptive changes. Detected through fixation index (FST) values and selection metrics across populations, highlighting the role of environmental pressures in shaping genetic diversity. Fst can be interpreted as measuring how much closer two individuals from the same subpopulation are, compared to the total population.
-Fst ranges from 0 to 1
-Populations that share many SNPs and have similar allele frequencies have low Fst (close to 0)
-Populations with many SNP differences between them will have high Fst (close to 1)
+Fst ranges from 0 to 1.
+Populations that share many SNPs and have similar allele frequencies have low Fst (close to 0).
+Populations with many SNP differences between them will have high Fst (close to 1).
 <img width="343" alt="image" src="https://github.com/user-attachments/assets/c0076acc-20f9-459c-9549-e4253d9d1648">
 
 # Objectives
