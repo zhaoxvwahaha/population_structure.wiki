@@ -11,8 +11,11 @@ These techniques answer questions about how genetic diversity is organized withi
 
 ## PCA
 First of all we will investigate population structure using principal components analysis. 
+
 • A dimensionality reduction technique widely used in data analysis, machine learning, and statistics.
+
 • It’s a powerful tool for visualizing and simplifying high-dimensional data while preserving essential information.
+
 • PCA achieves this by transforming the original data into a new coordinate system where the axes are called principal components，with each axis independent of the next (i.e. there should be no correlation between them).
 
 <img width="253" alt="image" src="https://github.com/user-attachments/assets/18284e98-65ed-49fd-9bc3-a2da9314258e">
