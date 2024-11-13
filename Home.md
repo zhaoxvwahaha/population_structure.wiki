@@ -123,7 +123,7 @@ For instance if PC1 explains 61%, this means that all of the other PCs most acco
 
 ### Tranfer A_alb.eigenvec on server to local computer
 
-See previous course () for guide if you forget it. 
+See previous course (https://github.com/BGIGPD/BestPractices4Pathogenomics/wiki/VirusGenesAnnotation) for guide if you forget it. 
 
 ### Plotting the PCA output
 Next we turn to R to plot the analysis we have produced!
