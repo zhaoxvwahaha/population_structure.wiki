@@ -172,18 +172,24 @@ mv A_alb.bim.tmp A_alb.bim
 （2）Running Admixture
 
 The basic syntax is dead-easy: 
+
 admixture --cv $INPUT.bed $K >log2.out
+
 Here $K is a number indicating the number of clusters you want to infer.
 
 ```bash
 admixture --cv A_alb.bed 3 >admixture.log3.out
 ```
 
-It produces two files with endings .$K.Q and .$K.P.
-.Q which contains cluster assignments for each individual and .P which contains for each SNP the population allele frequencies.
+It produces two files with endings .$K.Q and .$K.P
+
+.Q which contains cluster assignments for each individual
+
+.P which contains for each SNP the population allele frequencies.
 
 <img width="658" alt="image" src="https://github.com/user-attachments/assets/400bc319-f23b-4426-8974-f36ec84302bb">
-<img width="447" alt="image" src="https://github.com/user-attachments/assets/44cd0464-bee8-4d4f-baed-d61d975aec97">
+<img width="475" alt="image" src="https://github.com/user-attachments/assets/3900cdb6-ea27-480a-a1c1-8b697ee67f99">
+
 
 （3）How do we know what number of clusters K to use? 
 We should run several numbers of clusters, e.g. all numbers between K=3 and K=12 for a start. Then, admixture has a built-in method to evaluate a “cross-validation error” for each K. Computing this “cross-validation error” requires simply to give the flag --cv right after the call to admixture.
@@ -195,6 +201,7 @@ for i in {3..5}
 done
 ```
 If things run successfully, you should now have a .Q and a .P file in your output directory for every K that you ran.
+
 <img width="572" alt="image" src="https://github.com/user-attachments/assets/76265b11-00bd-4119-9dc2-b92cf022e83d">
 
 To identify the best value of k clusters which is the value with lowest cross-validation error, we need to collect the cv errors. Below are three different ways to extract the number of K and the CV error for each corresponding K. There are many ways to achieve the same thing in bioinformatics!
@@ -205,7 +212,7 @@ grep "CV" *out | awk '{print $3,$4}' | cut -c 4,7-20 > $FILE.cv.error
 ```
 <img width="851" alt="image" src="https://github.com/user-attachments/assets/6d999ec0-9eb4-4bd6-8270-741a23f1c93e">
 
-## Visulize output in R
+## Visualize output in R
 The demo vcf file we used only have 50 samples and the fst are too small, in order to visualize population structure more clearly , here we'll use another admixture output file which with more samples.
 
 Here is the code for making the typical ADMIXTURE-barplot for K=3:
@@ -358,14 +365,6 @@ For negative Fst values, you can often treat them as 0 in downstream analysis, i
 For -nan values, these typically represent insufficient data or fixed sites with no polymorphism, so they can be ignored or filtered out.
 
 (5) Select your interested site or region with high Fst
-
-**Fst along the chromosome**
-
-Genetic divergence between populations may also vary along a genome，We are interested in loci with high value of Fst because they can be indicative of population-specific genetics features, as the result of genetic drift of natural selection.
-
-Create a plot of the results by R code, offering an at-a-glance overview of the chromosome's status. 
-
-<img width="514" alt="image" src="https://github.com/user-attachments/assets/74a4d8ea-e6ac-4c59-b886-4927f71ce12f">
 
 **Look up for highly differentiated regions**
 
