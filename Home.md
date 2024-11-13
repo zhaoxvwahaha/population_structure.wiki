@@ -83,13 +83,13 @@ conda install bioconda::plink2
 The first thing we need to do is made a bed file and the associated plink format files using the following command in plink
 
 ```bash
-plink2 --vcf random_50.vcf.gz --make-bed --chr-set 6 --allow-extra-chr --out A_alb
+plink2 --vcf random_50.vcf.gz --make-bed --allow-extra-chr --out A_alb
 
 ## the demo file **random_50.vcf.gz** is in /home/zhaohailong/population_structure2
 ```
 
 We will be using the demo vcf file I have prepared, which contains the SNP calls from 50 individuals. 
-The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. This software was based originally on human data, and so it expects a X/Y chromosome and 23 chromosomes. However if we are using a non human chromosome set, like mosquito in this case, which has 6 chromosomes, we need to specify this. 
+The make bed command means that the vcf file information will be used to create a bed file and plink specific files it needs to perform other functions. 
 
 You should now have files with a suffix bed,fam,ped and bim. 
 
