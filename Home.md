@@ -158,9 +158,9 @@ conda install bioconda::admixture
 ### Admixture analysis
 （1）Generating the input file
 
-We have already generated the input file in plink format in previous PCA training
+We have already generated the input file in plink format in previous PCA training.
 But admixture does not accept chromosome names that are not human chromosomes. 
-We will thus just exchange the first column by 0**
+We will thus just exchange the first column by 0.
 
 ```bash
 awk '{$1="0";print $0}' A_alb.bim > A_alb.bim.tmp
