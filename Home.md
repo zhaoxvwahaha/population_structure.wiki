@@ -98,7 +98,7 @@ You should now have files with a suffix bed,fam,ped and bim.
 * A_alb.bed -  - this is a binary file necessary for admixture analysis. It is essentially the genotypes of the pruned dataset recoded as 1s and 0s.
 * A_alb.bim - a map file (i.e. information file) of the variants contained in the bed file.
 * A_alb.fam - a map file for the individuals contained in the bed file.
-* <img width="537" alt="image" src="https://github.com/user-attachments/assets/bcf20f29-ddbf-4de4-a0d8-f5368f778584">
+
 
 （2）Generating eigenvalues
 
